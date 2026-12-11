@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero lies outside the source question. The target includes one and all greater natural numbers.",
+      "clause": "positive-integer-domain",
+      "conclusion": "After the positivity guard, the target requires a Toda-prime witness for the particular positive integer supplied.",
+      "definitions": "Each positive integer has the same value as a unique strictly positive natural number, so the domain representation preserves the original inputs.",
+      "dependencies": "Mathlib supplies the usual natural-number order. The positivity guard carries no conjectural assumption.",
+      "hypotheses": "Strict positivity is the sole hypothesis on the input. The Toda-prime conditions occur inside the witness obligation.",
+      "nonvacuity": "The guard holds at one and every successor, so arbitrary positive inputs carry a genuine witness obligation.",
+      "quantifiers": "The universal quantifier ranges over natural numbers, and the guard restricts it to the positive integers of the question.",
+      "scope_and_credit": "The positive-integer wording occurs in Question One dot Two on page one, which McKean attributes to Roman Mikhailov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Oddness excludes two, while primality excludes zero and one. Three is the smallest eligible odd prime.",
+      "clause": "existence-and-odd-prime",
+      "conclusion": "The affirmative proposition needs at least one qualifying prime for each positive input, with that witness used in the remaining conditions.",
+      "definitions": "The two predicates are natural-number primality and oddness, matching the odd prime in Definition One dot One.",
+      "dependencies": "The target uses the Mathlib predicates for oddness and natural-number primality as conjuncts of the witness.",
+      "hypotheses": "Primality and oddness are obligations on the existential witness under the sole hypothesis of input positivity.",
+      "nonvacuity": "McKean’s table gives three as a witness for input one. Each other positive input likewise demands its own qualifying prime.",
+      "quantifiers": "The existential quantifier follows the universal input quantifier and its positivity guard, allowing the prime to depend on the input.",
+      "scope_and_credit": "Mikhailov’s question asks for existence. McKean separately proposes the lower bound of two in Conjecture One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest eligible prime has predecessor two. The divisor and the dividend are positive for all admissible inputs.",
+      "clause": "divisibility",
+      "conclusion": "The conjunct gives exact divisibility of the dividend by the prime’s predecessor, supplying an integer quotient for the next conjunct.",
+      "definitions": "The prime’s predecessor is the divisor and four times the input is the dividend, in the order specified by the source.",
+      "dependencies": "Natural-number divisibility in Mathlib expresses that the positive predecessor has the dividend as an exact multiple.",
+      "hypotheses": "The input is positive, and the existential witness is an odd prime. The required divisibility is an additional witness condition.",
+      "nonvacuity": "Divisibility can fail for an odd prime. For input one and candidate seven, its predecessor six does not divide four.",
+      "quantifiers": "The divisibility conjunct uses the same odd prime and the same positive input as the rest of the witness obligation.",
+      "scope_and_credit": "The divisor, dividend and factor of four come from McKean’s Definition One dot One on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An odd prime has a positive predecessor. A positive dividend and a positive exact divisor give a positive quotient.",
+      "clause": "coprimality-of-the-exact-quotient",
+      "conclusion": "The greatest common divisor of the odd prime and the exact quotient must equal one, completing the source predicate.",
+      "definitions": "Natural-number coprimality says the greatest common divisor is one. Its second argument is four times the input divided by the prime’s predecessor.",
+      "dependencies": "The target uses Mathlib’s natural-number coprimality and division. Exactness follows from the neighboring divisibility conjunct.",
+      "hypotheses": "The odd prime has positive predecessor and the preceding conjunct gives exact divisibility. Together these give the intended integer quotient.",
+      "nonvacuity": "A candidate can pass divisibility and fail coprimality. For input three and candidate three, the quotient six shares the factor three.",
+      "quantifiers": "Coprimality is checked for the chosen prime and the quotient determined by that very prime and the universally quantified input.",
+      "scope_and_credit": "McKean’s Definition One dot One requires coprimality. The abstract expresses it through a coprime integer factor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75efd0f3e584dd63237eca1d0760009ee1c44194da0083e72716ad3b5c4e41d8",
+  "repository": "lean4human/L4H-20261211-225115-EA8C-TodaPrimeExistenceForPositiveIntegers",
+  "reviewer_operation": "site-review-Que36eDDu10Nq5Xw8i324cjjQ-bvlCXiq0Md8rOhOYw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers Question One dot Two and the immediately preceding definition on page one of the fixed Toda primes preprint. The clauses account for the positive input, the existence of an odd prime witness, its predecessor dividing four times the input, and coprimality of the prime with the exact quotient. The English and Chinese texts, frozen manuscript and Lean target agree on each obligation. The stronger conjecture and the conditional lower bound have their own statements.",
+  "source_digest": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10",
+  "target_id": "proposition"
+}

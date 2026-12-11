@@ -24,6 +24,30 @@
           "value": "本题要求证明每个正整数都至少有一个 Toda 素数。McKean 指出，若答案为肯定，就能简化三维球面高阶同伦群非零的证明。"
         }
       },
+      "review": {
+        "boundary_cases": "The least input is one. McKean’s table gives three and five as Toda primes there. The smallest eligible prime is three, with positive predecessor two.",
+        "correspondence": {
+          "conclusion": "For every positive integer there exists at least one Toda prime. The witness can depend on that integer.",
+          "correspondence": "Strictly positive natural numbers represent the positive integers. The odd prime has a positive predecessor, and divisibility makes natural-number division agree with the exact integer quotient in the source.",
+          "definitions": "An odd prime is a Toda prime of the input when its predecessor divides four times that input and the prime is coprime to the exact quotient.",
+          "hypotheses": "The input is strictly positive. The prime, oddness, divisibility and coprimality conditions are requirements on its existential witness.",
+          "reviewer": "site-review-Que36eDDu10Nq5Xw8i324cjjQ-bvlCXiq0Md8rOhOYw",
+          "scope": "The Lean target states the affirmative proposition of Mikhailov’s question with one witness for each positive input. The paper states the stronger lower bound of two as a separate conjecture.",
+          "source_statement": "Question One dot Two on page one of McKean’s Toda primes asks whether every positive integer has a Toda prime. The preceding definition gives the witness predicate."
+        },
+        "dependencies": "Mathlib supplies the arithmetic and predicates used in the target. The conditional theorem in the source assumes Conjecture One dot Four, while the question has only the positive-input hypothesis.",
+        "domains": "The input ranges over strictly positive natural numbers. Every odd prime considered by the source is also a positive natural number.",
+        "evidence": {
+          "audit_sha256": "95dc7e5a0dc2d72ee5f8c6fc9c47fc186efccab96644d0b171e5500c7be7b638",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75efd0f3e584dd63237eca1d0760009ee1c44194da0083e72716ad3b5c4e41d8"
+        },
+        "nonvacuity": "The positivity guard holds at one and every greater natural number. Each such input requires a witness satisfying every condition.",
+        "preparer": "site-publication-fde8d816b5929dfa8a02af7db9b222faaaeabe06",
+        "reviewer": "site-review-Que36eDDu10Nq5Xw8i324cjjQ-bvlCXiq0Md8rOhOYw",
+        "source_sha256": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10",
+        "target_digest": "1780d593a7ec5e0b23ddba18dcd5b1722f31d6f3dabf540f6881de8be0af4abe"
+      },
       "source": {
         "authors": [
           "Roman Mikhailov"
@@ -34,7 +58,7 @@
         "revision": "fde8d816b5929dfa8a02af7db9b222faaaeabe06",
         "sha256": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1780d593a7ec5e0b23ddba18dcd5b1722f31d6f3dabf540f6881de8be0af4abe"
     }
   }

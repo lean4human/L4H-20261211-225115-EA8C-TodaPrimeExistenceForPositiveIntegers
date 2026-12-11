@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The only assumption on $n$ is that it is a positive integer.",
+      "id": "positive-integer-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd prime $p$ is a Toda prime of $n$ if $p-1$ divides $4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, where the quotient is an integer. Does every positive integer $n$ have at least one Toda prime?",
+      "id": "existence-and-odd-prime",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∃ p : ℕ,\n      Nat.Prime p ∧ Odd p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd prime $p$ is a Toda prime of $n$ if $p-1$ divides $4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, where the quotient is an integer.",
+      "id": "divisibility",
+      "lean_fragment": "∃ p : ℕ,\n      Nat.Prime p ∧ Odd p ∧ (p - 1 ∣ 4 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd prime $p$ is a Toda prime of $n$ if $p-1$ divides $4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, where the quotient is an integer.",
+      "id": "coprimality-of-the-exact-quotient",
+      "lean_fragment": "(p - 1 ∣ 4 * n) ∧\n        Nat.Coprime p ((4 * n) / (p - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fde8d816b5929dfa8a02af7db9b222faaaeabe06",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks each positive integer to have an odd prime witness whose predecessor divides four times the input and which is coprime to the resulting exact quotient.",
+      "credit": "Stephen McKean states the question in Toda primes, credits Roman Mikhailov, and cites the MathOverflow question posted by Alexey Milovanov in 2018.",
+      "motivation": "McKean explains that an affirmative answer would simplify the proof that the higher homotopy groups of the three-sphere are nonzero.",
+      "statement": "An odd prime $p$ is a Toda prime of $n$ if $p-1$ divides $4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$, where the quotient is an integer. Does every positive integer $n$ have at least one Toda prime?",
+      "title": "Does every positive integer have a Toda prime?"
+    },
+    "zh": {
+      "contribution": "形式化陈述要求每个正整数至少有一个奇素数见证。该素数减一整除给定正整数的四倍，且该素数与所得的精确整数商互素。",
+      "credit": "Stephen McKean 在《Toda primes》中将问题归于 Roman Mikhailov，并引用了 Alexey Milovanov 于 2018 年发布的 MathOverflow 帖子。",
+      "motivation": "McKean 指出，肯定回答这个问题将简化三维球面高阶同伦群非零的证明。",
+      "statement": "若奇素数 $p$ 满足 $p-1$ 整除 $4n$，且 $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$，其中的商为整数，则称 $p$ 为 $n$ 的 Toda 素数。每个正整数 $n$ 是否至少有一个 Toda 素数？",
+      "title": "每个正整数都有 Toda 素数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225115-EA8C-TodaPrimeExistenceForPositiveIntegers",
+  "review_scope": {
+    "boundary_cases": "The least input is one. McKean’s table gives three and five as Toda primes there. The smallest eligible prime is three, with positive predecessor two.",
+    "correspondence": {
+      "conclusion": "For every positive integer there exists at least one Toda prime. The witness can depend on that integer.",
+      "correspondence": "Strictly positive natural numbers represent the positive integers. The odd prime has a positive predecessor, and divisibility makes natural-number division agree with the exact integer quotient in the source.",
+      "definitions": "An odd prime is a Toda prime of the input when its predecessor divides four times that input and the prime is coprime to the exact quotient.",
+      "hypotheses": "The input is strictly positive. The prime, oddness, divisibility and coprimality conditions are requirements on its existential witness.",
+      "reviewer": "site-review-Que36eDDu10Nq5Xw8i324cjjQ-bvlCXiq0Md8rOhOYw",
+      "scope": "The Lean target states the affirmative proposition of Mikhailov’s question with one witness for each positive input. The paper states the stronger lower bound of two as a separate conjecture.",
+      "source_statement": "Question One dot Two on page one of McKean’s Toda primes asks whether every positive integer has a Toda prime. The preceding definition gives the witness predicate."
+    },
+    "dependencies": "Mathlib supplies the arithmetic and predicates used in the target. The conditional theorem in the source assumes Conjecture One dot Four, while the question has only the positive-input hypothesis.",
+    "domains": "The input ranges over strictly positive natural numbers. Every odd prime considered by the source is also a positive natural number.",
+    "nonvacuity": "The positivity guard holds at one and every greater natural number. Each such input requires a witness satisfying every condition.",
+    "preparer": "site-publication-fde8d816b5929dfa8a02af7db9b222faaaeabe06",
+    "reviewer": "site-review-Que36eDDu10Nq5Xw8i324cjjQ-bvlCXiq0Md8rOhOYw",
+    "source_sha256": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10",
+    "target_digest": "1780d593a7ec5e0b23ddba18dcd5b1722f31d6f3dabf540f6881de8be0af4abe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman Mikhailov"
+    ],
+    "locator": "Page one of Toda primes, Question One dot Two, with the immediately preceding Definition One dot One.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean credits Roman Mikhailov with the question and cites Alexey Milovanov’s 2018 MathOverflow post.",
+    "revision": "fde8d816b5929dfa8a02af7db9b222faaaeabe06",
+    "sha256": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10"
+  },
+  "source_digest": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10",
+  "sources": {
+    "README.md": {
+      "sha256": "96842d5fffb0db69970f51b81534102fec323e08c550f93c65cdb872d32e3b10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ p : ℕ,\n      Nat.Prime p ∧ Odd p ∧ (p - 1 ∣ 4 * n) ∧\n        Nat.Coprime p ((4 * n) / (p - 1))\n",
+    "state": "preparing",
+    "target_digest": "1780d593a7ec5e0b23ddba18dcd5b1722f31d6f3dabf540f6881de8be0af4abe"
+  },
+  "target_id": "proposition"
+}
